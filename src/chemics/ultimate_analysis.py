@@ -108,8 +108,8 @@ class Ultimate:
             H_ar = (H_ad - 0.1119 * M_ad) * (100 - M_ar) / (100 - M_ad) + 0.1119 * M_ar
             O_ar = (O_ad - 0.8881 * M_ad) * (100 - M_ar) / (100 - M_ad) + 0.8881 * M_ar
         else:
-            H_ar = (H_ad - 0.1119 * M_ad) * (100 - M_ar) / (100 - M_ad)
-            O_ar = (O_ad - 0.8881 * M_ad) * (100 - M_ar) / (100 - M_ad)
+            H_ar = H_ad * (100 - M_ar) / (100 - M_ad)
+            O_ar = O_ad * (100 - M_ar) / (100 - M_ad)
         N_ar = N_ad * (100 - M_ar) / (100 - M_ad)
         S_ar = S_ad * (100 - M_ar) / (100 - M_ad)
         ash_ar = ash_ad * (100 - M_ar) / (100 - M_ad)
@@ -117,8 +117,12 @@ class Ultimate:
 
         # Dry basis (d)
         C_d = C_ad * 100 / (100 - M_ad)
-        H_d = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad)
-        O_d = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad)
+        if self.HO:
+            H_d = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad)
+            O_d = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad)
+        else:
+            H_d = H_ad * 100 / (100 - M_ad)
+            O_d = O_ad * 100 / (100 - M_ad)
         N_d = N_ad * 100 / (100 - M_ad)
         S_d = S_ad * 100 / (100 - M_ad)
         ash_d = ash_ad * 100 / (100 - M_ad)
@@ -126,8 +130,12 @@ class Ultimate:
 
         # Dry ash-free basis (daf)
         C_daf = C_ad * 100 / (100 - M_ad - ash_ad)
-        H_daf = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad - ash_ad)
-        O_daf = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad - ash_ad)
+        if self.HO:
+            H_daf = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad - ash_ad)
+            O_daf = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad - ash_ad)
+        else:
+            H_daf = H_ad * 100 / (100 - M_ad - ash_ad)
+            O_daf = O_ad * 100 / (100 - M_ad - ash_ad)
         N_daf = N_ad * 100 / (100 - M_ad - ash_ad)
         S_daf = S_ad * 100 / (100 - M_ad - ash_ad)
         self.daf_basis = np.array([C_daf, H_daf, O_daf, N_daf, S_daf])
@@ -149,8 +157,8 @@ class Ultimate:
             H_ad = (H_ar - 0.1119 * M_ar) / ((100 - M_ar) / (100 - M_ad)) + 0.1119 * M_ad
             O_ad = (O_ar - 0.8881 * M_ar) / ((100 - M_ar) / (100 - M_ad)) + 0.8881 * M_ad
         else:
-            H_ad = H_ar / ((100 - M_ar) / (100 - M_ad)) + 0.1119 * M_ad
-            O_ad = O_ar / ((100 - M_ar) / (100 - M_ad)) + 0.8881 * M_ad
+            H_ad = H_ar / ((100 - M_ar) / (100 - M_ad))
+            O_ad = O_ar / ((100 - M_ar) / (100 - M_ad))
         N_ad = N_ar * (100 - M_ad) / (100 - M_ar)
         S_ad = S_ar * (100 - M_ad) / (100 - M_ar)
         ash_ad = ash_ar * (100 - M_ad) / (100 - M_ar)
@@ -158,8 +166,12 @@ class Ultimate:
 
         # Dry basis (d)
         C_d = C_ad * 100 / (100 - M_ad)
-        H_d = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad)
-        O_d = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad)
+        if self.HO:
+            H_d = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad)
+            O_d = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad)
+        else:
+            H_d = H_ad * 100 / (100 - M_ad)
+            O_d = O_ad * 100 / (100 - M_ad)
         N_d = N_ad * 100 / (100 - M_ad)
         S_d = S_ad * 100 / (100 - M_ad)
         ash_d = ash_ad * 100 / (100 - M_ad)
@@ -167,8 +179,12 @@ class Ultimate:
 
         # Dry ash-free basis (daf)
         C_daf = C_ad * 100 / (100 - M_ad - ash_ad)
-        H_daf = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad - ash_ad)
-        O_daf = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad - ash_ad)
+        if self.HO:
+            H_daf = (H_ad - 0.1119 * M_ad) * 100 / (100 - M_ad - ash_ad)
+            O_daf = (O_ad - 0.8881 * M_ad) * 100 / (100 - M_ad - ash_ad)
+        else:
+            H_daf = H_ad * 100 / (100 - M_ad - ash_ad)
+            O_daf = O_ad * 100 / (100 - M_ad - ash_ad)
         N_daf = N_ad * 100 / (100 - M_ad - ash_ad)
         S_daf = S_ad * 100 / (100 - M_ad - ash_ad)
         self.daf_basis = np.array([C_daf, H_daf, O_daf, N_daf, S_daf])

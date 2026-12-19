@@ -124,10 +124,13 @@ def k_wood(gb, so, x):
        Physical Properties of Wood. Chapter 4 in Wood Handbook, pp. 1-19,
        2010.
     """
-    mcfs = 30  # fiber staturation point estimate [%]
+    mcfs = 30  # fiber saturation point estimate [%]
 
     # shrinkage from green to final moisture content, Eq. 4-7 [%]
-    sx = so * (1 - x / mcfs)
+    # above the fiber saturation point (x >= mcfs), shrinkage is 0
+    sx = max(0.0, so * (1 - x / mcfs))
+    if sx >= 100:
+        raise ValueError("Volumetric shrinkage sx must be less than 100%")
 
     # specific gravity based on volume at given moisture content, Eq. 4-9
     gx = gb / (1 - sx / 100)

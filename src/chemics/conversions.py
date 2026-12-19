@@ -108,7 +108,7 @@ def slm_to_lpm(slm, pgas, tgas):
     Convert volumetric gas flow.
 
     Convert volumetric gas flow from standard liters per minute (SLM or SLPM)
-    to liters per minute (LPM) where STP is defined as 273.25 K and 101,325 Pa.
+    to liters per minute (LPM) where STP is defined as 273.15 K and 101,325 Pa.
 
     .. math::
 

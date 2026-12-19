@@ -21,7 +21,7 @@ def biocomp(
     """
     Biomass composition.
 
-    Determine bimoass composition from ultimate analysis mass fractions of C,
+    Determine biomass composition from ultimate analysis mass fractions of C,
     H, and O. Composition returned as cellulose, hemicellulose, lignins, and
     extractives based on method discussed in the Debiagi 2015 paper [1]_.
 
@@ -42,10 +42,10 @@ def biocomp(
         Splitting parameter as molar ratio of cellulose and hemicellulose
         contained in reference mixture RM1. Default is 0.6.
     beta : float, optional
-        Splitting parameter as molar ratio of lignin LIG-O and lignin LIG-C
+        Splitting parameter as molar ratio of lignin LIG-H and lignin LIG-C
         contained in reference mixture RM2. Default is 0.8.
     gamma : float, optional
-        Splitting parameter as molar ratio of lignin LIG-H and lignin LIG-C
+        Splitting parameter as molar ratio of lignin LIG-O and lignin LIG-C
         contained in reference mixture RM3. Default is 0.8.
     delta : float, optional
         Splitting parameter as molar ratio of lignins (LIG-H and LIG-C) and
@@ -73,10 +73,10 @@ def biocomp(
         LIGO, TANN, TGL mole or mass fraction.
 
         - `x_daf` mole fractions as dry ash-free basis
-        - `x_wet` mole fractions as wet basis
+        - `x_wet` mole fractions as wet basis (7 biomass components only; sums to 1 - x_h2o)
         - `y_daf` mass fractions as dry ash-free basis
-        - `y_wet` mass fractions as wet basis
-        - `y_wetash` mass fractions as wet + ash basis
+        - `y_wet` mass fractions as wet basis (7 biomass components only; sums to 1 - yh2o)
+        - `y_wetash` mass fractions as wet + ash basis (7 biomass components only; sums to 1 - yh2o - yash)
 
     Raises
     ------

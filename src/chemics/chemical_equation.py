@@ -3,9 +3,45 @@ Class for chemical equation properties.
 """
 
 import chemics as cm
+import math
 import pandas as pd
 import re
 from collections import Counter
+
+
+def _count_elements(formula: str) -> Counter:
+    """Count atoms of each element in a chemical formula, supporting parentheses."""
+    tokens = re.findall(r"[A-Z][a-z]*|\d+(?:\.\d+)?|\(|\)", formula)
+    stack = [Counter()]
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok == "(":
+            stack.append(Counter())
+            i += 1
+        elif tok == ")":
+            if len(stack) == 1:
+                raise ValueError(f"Unmatched closing parenthesis in formula: {formula}")
+            group = stack.pop()
+            mult = 1.0
+            if i + 1 < len(tokens) and re.fullmatch(r"\d+(?:\.\d+)?", tokens[i + 1]):
+                mult = float(tokens[i + 1])
+                i += 1
+            for el, count in group.items():
+                stack[-1][el] += count * mult
+            i += 1
+        elif tok[0].isupper():
+            mult = 1.0
+            if i + 1 < len(tokens) and re.fullmatch(r"\d+(?:\.\d+)?", tokens[i + 1]):
+                mult = float(tokens[i + 1])
+                i += 1
+            stack[-1][tok] += mult
+            i += 1
+        else:
+            i += 1
+    if len(stack) != 1:
+        raise ValueError(f"Unmatched opening parenthesis in formula: {formula}")
+    return stack[0]
 
 
 class ChemicalEquation:
@@ -108,18 +144,19 @@ class ChemicalEquation:
         eq_elements = Counter()
 
         for item in eq_items:
+            item = item.strip()
+            parts = item.split(maxsplit=1)
             # number of moles and name for each item
-            if item[0].isdigit():
-                item = item.split()
-                mol = float(item[0])
-                name = item[1]
-                eq_names.append(name)
-                eq_moles.append(mol)
+            if len(parts) == 2 and re.fullmatch(
+                r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", parts[0]
+            ):
+                mol = float(parts[0])
+                name = parts[1]
             else:
                 mol = 1.0
                 name = item
-                eq_names.append(name)
-                eq_moles.append(mol)
+            eq_names.append(name)
+            eq_moles.append(mol)
 
             # species for each item is chemical formula specified in names
             # dictonary or as chemical formula (name) in the chemical equation
@@ -134,23 +171,12 @@ class ChemicalEquation:
             # masses and molecular weights for each item
             mw = cm.molecular_weight(sp)
             mass = mol * mw
-            eq_molwts.append(cm.molecular_weight(sp))
+            eq_molwts.append(mw)
             eq_masses.append(mass)
 
             # count elements from each chemical species
-            rex = re.findall("([A-Z][a-z]?)([0-9]*)", sp)
-
-            for r in rex:
-                element = r[0]
-
-                if r[1] == "":
-                    atoms = 1.0
-                else:
-                    atoms = float(r[1])
-
-                # dict where key is element and value is number of atoms such as {'C': 6.0}
-                d = {element: atoms * mol}
-                eq_elements.update(d)
+            for element, atoms in _count_elements(sp).items():
+                eq_elements[element] += atoms * mol
 
         # sum of moles and masses
         eq_sum_moles = sum(eq_moles)
@@ -196,15 +222,17 @@ class ChemicalEquation:
 
     def is_balanced(self) -> bool:
         """
-        Check balance of atomic elements in reactants or products.
+        Check balance of atomic elements in reactants and products.
         """
         tol = 1e-4
+        elements = self.rct_elements.keys() | self.prod_elements.keys()
 
-        if self.rct_elements == self.prod_elements:
-            return True
-
-        for x, y in zip(self.rct_elements.values(), self.prod_elements.values()):
-            if abs(x - y) > tol:
-                return False
-
-        return True
+        return all(
+            math.isclose(
+                self.rct_elements.get(el, 0.0),
+                self.prod_elements.get(el, 0.0),
+                rel_tol=0.0,
+                abs_tol=tol,
+            )
+            for el in elements
+        )
