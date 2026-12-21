@@ -76,7 +76,8 @@ def biocomp(
         - `x_wet` mole fractions as wet basis (7 biomass components only; sums to 1 - x_h2o)
         - `y_daf` mass fractions as dry ash-free basis
         - `y_wet` mass fractions as wet basis (7 biomass components only; sums to 1 - yh2o)
-        - `y_wetash` mass fractions as wet + ash basis (7 biomass components only; sums to 1 - yh2o - yash)
+        - `y_wetash` mass fractions as wet + ash basis (7 biomass components only;
+          sums to 1 - yh2o - yash)
 
     Raises
     ------

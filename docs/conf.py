@@ -56,6 +56,13 @@ extensions = [
 # https://www.sphinx-doc.org/en/master/usage/extensions/doctest.html
 doctest_global_setup = """
 import chemics as cm
+import numpy as np
+
+if hasattr(np, "set_printoptions"):
+    try:
+        np.set_printoptions(legacy="1.25")
+    except TypeError:
+        pass
 """
 
 # Settings for matplotlib plot_directive extension

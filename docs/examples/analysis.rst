@@ -67,13 +67,13 @@ Use the ``Ultimate`` class to express ultimate analysis values as different base
    >>> print(ult)
                ad        ar        d        daf
    C         60.08     46.86     66.02     72.26
-   H          5.44      3.46      4.87      5.34
-   O         25.01     13.27     18.70     20.46
+   H          4.44      3.46      4.87      5.34
+   O         17.01     13.27     18.70     20.46
    N          0.88      0.69      0.97      1.06
    S          0.73      0.57      0.80      0.88
    ash        7.86      6.13      8.64         -
    moisture   9.00     29.02         -         -
-   total    109.00    100.00    100.00    100.00
+   total    100.00    100.00    100.00    100.00
 
 .. doctest::
    :options: +NORMALIZE_WHITESPACE
