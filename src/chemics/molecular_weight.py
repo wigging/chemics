@@ -3,6 +3,7 @@ Function to calculate molecular weight.
 """
 
 import re
+
 from .atomic_elements import atomic_elements
 
 

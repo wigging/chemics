@@ -2,11 +2,13 @@
 Class for chemical equation properties.
 """
 
-import chemics as cm
 import math
-import pandas as pd
 import re
 from collections import Counter
+
+import pandas as pd
+
+import chemics as cm
 
 
 def _count_elements(formula: str) -> Counter:
@@ -161,7 +163,7 @@ class ChemicalEquation:
             # species for each item is chemical formula specified in names
             # dictonary or as chemical formula (name) in the chemical equation
             # note - species is used for the molecular weight and elements
-            if (self.names is not None) and (name in self.names.keys()):
+            if (self.names is not None) and (name in self.names):
                 sp = self.names[name]
                 eq_species.append(sp)
             else:
