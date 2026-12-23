@@ -74,3 +74,11 @@ def test_flow_regime_args2():
 def test_flow_regime_args3():
     regime = cm.flow_regime(u=0.25, d=0.102, nu=1.4e-6)
     assert regime == "turbulent"
+
+
+def test_flow_regime_zero_re():
+    assert cm.flow_regime(Re=0) == "laminar"
+
+
+def test_prandtl_zero_cp():
+    assert cm.prandtl(cp=0.0, mu=0.001, k=0.5) == 0.0

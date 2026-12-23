@@ -2,8 +2,9 @@
 Class for gas properties.
 """
 
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 from .molecular_weight import molecular_weight
 

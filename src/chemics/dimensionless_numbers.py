@@ -153,9 +153,9 @@ def prandtl(cp=None, mu=None, k=None, nu=None, alpha=None):
     Daizo Kunii and Octave Levenspiel. Fluidization Engineering.
     Butterworth-Heinemann, 2nd edition, 1991.
     """
-    if cp and mu and k:
+    if (cp is not None) and (mu is not None) and (k is not None):
         pr = (cp * mu) / k
-    elif nu and alpha:
+    elif (nu is not None) and (alpha is not None):
         pr = nu / alpha
     else:
         raise ValueError("Must provide (cp, mu, k) or (nu, alpha)")
@@ -283,9 +283,9 @@ def reynolds(u, d, rho=None, mu=None, nu=None):
     Daizo Kunii and Octave Levenspiel. Fluidization Engineering.
     Butterworth-Heinemann, 2nd edition, 1991.
     """
-    if rho and mu and not nu:
+    if (rho is not None) and (mu is not None) and (nu is None):
         re = (rho * u * d) / mu
-    elif nu and not rho and not mu:
+    elif (nu is not None) and (rho is None) and (mu is None):
         re = (u * d) / nu
     else:
         raise ValueError("Must provide (u, d, rho, mu) or (u, d, nu)")
@@ -376,7 +376,7 @@ def flow_regime(Re=None, u=None, d=None, rho=None, mu=None, nu=None):
 
     | Laminar regime ........ Re < 2100
     | Transitional regime ... 2100 <= Re <= 4000
-    | Laminar regime ........ Re > 4000
+    | Turbulent regime ...... Re > 4000
 
     Parameters
     ----------
@@ -419,8 +419,10 @@ def flow_regime(Re=None, u=None, d=None, rho=None, mu=None, nu=None):
     R.H. Perry, D.W. Green. Perry's Chemical Engineers' Handbook.
     McGraw-Hill, 8th edition, 2008.
     """
-    if not Re:
-        if (rho and mu and not nu) or (nu and not rho and not mu):
+    if Re is None:
+        if ((rho is not None) and (mu is not None) and (nu is None)) or (
+            (nu is not None) and (rho is None) and (mu is None)
+        ):
             Re = reynolds(u, d, rho=rho, mu=mu, nu=nu)
         else:
             raise ValueError("Must provide Re or (u, d, rho, mu) or (u, d, nu)")
